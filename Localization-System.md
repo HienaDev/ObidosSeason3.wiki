@@ -40,6 +40,7 @@ Then, define your localisations and apply them manually, like so:
 ```cs
 using UnityEngine;
 using LocalizationSystem.Core;
+
 public class Thing : MonoBehaviour
 {
     [SerializeField] LocalizedInfo[] _localizations;
