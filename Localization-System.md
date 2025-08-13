@@ -44,11 +44,11 @@ public class Thing : MonoBehaviour
 {
     [SerializeField] LocalizedInfo[] _localizations;
     [SerializeField] TMPro.TMP_Text _tmp;
+
     public void DoSomething()
     {
         _tmp.text = LocalizedInfo.GetLocalization(_localizations).Text;
     }
-
 }
 ```
 
