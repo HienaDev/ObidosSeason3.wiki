@@ -89,3 +89,30 @@ In the inspector window of this `Monobehaviour`, you can now set the localisatio
 `LocalizedInfo.GetLocalization(_localizations).Text` or `LocalizedInfo.GetLocalization(_localizations).Sprite`
 
 Keep an eye on the console, as it will throw errors & warnings if localizations don't exist.
+
+### Updating in real-time
+
+There is a callback you can subscribe to to know if the game's language has been changed. 
+Below is an example on how to take advantage of it.
+
+```cs
+[SerializeField] protected LocalizedInfo[] _localizations;
+
+protected virtual void OnEnable()
+{
+   Localize(LocalizationManager.Language);
+   LocalizationManager.onLanguageChange += UpdateLocalization;
+}
+
+void OnDisable()
+{
+   LocalizationManager.onLanguageChange -= UpdateLocalization;
+}
+
+private void Localize(Language language)
+{
+   LocalizedInfo inf = LocalizedInfo.GetLocalization(language, _localizations, this);
+   // Do funny stuff with info, like setting strings / sprites.
+}
+
+```
